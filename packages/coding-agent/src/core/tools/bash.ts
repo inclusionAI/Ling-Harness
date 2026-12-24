@@ -716,13 +716,18 @@ export function createBashToolDefinition(
 						throw new Error(errorText ? `Exit code ${exitCode}\n${errorText}` : `Exit code ${exitCode}`);
 					}
 					// 语义命令的 exit 1(grep 无匹配 / diff 有差异 / test 为假):不置错误,按普通结果返回,
-					// 解释文案进 details 供 UI 展示。
+					// LingCode: expose silent predicate results to the model as well as the UI.
 					const { text, details } = await formatSuccess(snapshot);
 					const resultDetails: BashToolDetails | undefined = interpretation.message
 						? { ...(details ?? {}), returnCodeInterpretation: interpretation.message }
 						: details;
 					return {
-						content: [{ type: "text", text: withResetNote(cleanOutput(text)) || EMPTY_OUTPUT_TEXT }],
+						content: [
+							{
+								type: "text",
+								text: withResetNote(cleanOutput(text) || interpretation.message || EMPTY_OUTPUT_TEXT),
+							},
+						],
 						details: resultDetails,
 					};
 				}
