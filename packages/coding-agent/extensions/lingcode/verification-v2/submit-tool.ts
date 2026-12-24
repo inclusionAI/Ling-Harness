@@ -463,7 +463,8 @@ export function createSubmitReportTool(options: SubmitReportToolOptions): ToolDe
 			const witnessVerdict = identityViolation
 				? { violations: [], downgrades: [] }
 				: verifyWitnesses(validation.report, store);
-			options.state.rerunMs += Date.now() - rerunStart;
+			// 身份违规早退时一条命令都没跑, 不把校验本身的墙钟算进复跑耗时。
+			if (!identityViolation) options.state.rerunMs += Date.now() - rerunStart;
 			// trigger 强校验必须在 witness 复跑降级之后 —— 复跑把非 REQUIRED 的 witness 降为
 			// reasoning 后,那些项不再是"该写 trigger 的 authority/witness",不该拒收。
 			const triggerViolations =
