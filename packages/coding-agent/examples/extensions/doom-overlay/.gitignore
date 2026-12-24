@@ -1,0 +1,7 @@
+# Auto-downloaded on first run
+doom1.wad
+
+# Produced by doom/build.sh. The build output is GPL-licensed (doomgeneric), so it
+# is built locally instead of being redistributed with this MIT-licensed repository.
+doom/build/
+doom/doomgeneric/

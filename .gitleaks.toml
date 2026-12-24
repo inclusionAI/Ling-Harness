@@ -1,0 +1,14 @@
+# gitleaks configuration: the default rule set plus the one match we have
+# reviewed and confirmed is not a credential.
+#
+# It is a false positive of the `generic-api-key` entropy heuristic (a TUI
+# keybinding default). It is allowlisted rather than excluded by path so that
+# the rest of the file keeps being scanned.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = 'TUI keybinding default, not an API key (packages/tui/src/keybindings.ts)'
+regexTarget = "line"
+regexes = ['''defaultKeys: "ctrl\+shift\+down"''']

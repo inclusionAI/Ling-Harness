@@ -1,0 +1,37 @@
+ling-harness
+Copyright (c) 2026 Ant Group
+
+Derivative work notice
+----------------------
+
+ling-harness is a derivative work of the "pi" project
+(https://github.com/earendil-works/pi), Copyright (c) 2025 Mario Zechner,
+distributed under the MIT License. See LICENSE for the full license text.
+
+The original copyright notice and permission notice are retained in full
+and unmodified, as required by the MIT License.
+
+Upstream baseline
+-----------------
+
+ling-harness was forked from pi and initially imported as a squashed snapshot
+(pi commit 5bc1c2c0a). It was later re-imported at pi v0.84.2 (pi commit
+086c32e74) through a content-level three-way merge.
+
+The version currently declared by the main package is 0.84.2. Portions of
+upstream 1.0.x have since been merged in, so this tree does not correspond
+exactly to any single upstream release tag.
+
+Third-party components
+----------------------
+
+This product bundles third-party open source components. Their licenses
+and attributions are listed in THIRD_PARTY_NOTICES.md.
+
+Model catalog data
+------------------
+
+packages/ai/src/providers/data/ contains the model catalog generated from the
+public catalog published by models.dev (https://models.dev), Copyright (c) 2025
+models.dev, distributed under the MIT License. The generated files are
+committed so that a checkout builds and runs its tests without network access.

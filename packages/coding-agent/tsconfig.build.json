@@ -1,0 +1,28 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"outDir": "./dist",
+		"paths": {
+			"@earendil-works/pi-agent-core": ["../agent/dist/index.d.ts"],
+			"@earendil-works/pi-agent-core/*": ["../agent/dist/*.d.ts"],
+			"@earendil-works/pi-ai": ["../ai/dist/index.d.ts"],
+			"@earendil-works/pi-ai/*": ["../ai/dist/*.d.ts", "../ai/dist/providers/*.d.ts"],
+			"@earendil-works/pi-tui": ["../tui/dist/index.d.ts"],
+			"@earendil-works/pi-tui/*": ["../tui/dist/*.d.ts", "../tui/dist/components/*.d.ts"],
+			// highlight.js: resolve to the real JS so the package's own declarations (which
+			// `/// <reference lib="dom" />`) never load. See src/utils/highlight-js.d.ts.
+			"highlight.js": ["./node_modules/highlight.js/lib/index.js", "../../node_modules/highlight.js/lib/index.js"],
+			"highlight.js/lib/core": [
+				"./node_modules/highlight.js/lib/core.js",
+				"../../node_modules/highlight.js/lib/core.js"
+			],
+			"highlight.js/lib/languages/*": [
+				"./node_modules/highlight.js/lib/languages/*.js",
+				"../../node_modules/highlight.js/lib/languages/*.js"
+			]
+		},
+		"rootDir": "./src"
+	},
+	"include": ["src/**/*.ts", "src/**/*.d.ts"],
+	"exclude": ["node_modules", "dist"]
+}

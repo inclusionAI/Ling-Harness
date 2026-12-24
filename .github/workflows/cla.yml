@@ -1,0 +1,72 @@
+name: CLA Assistant
+
+# LingCode: asks first-time contributors to sign Ant Group's Individual CLA (CLA.md) before a
+# pull request can be merged, and records the signature off the default branch.
+#
+# The action is pinned to a commit rather than a tag because `contributor-assistant/github-action`
+# is archived upstream; it stays at a reviewed commit instead of being swapped for an unvetted fork.
+#
+# `pull_request_target` is required rather than `pull_request`: the job needs write access to
+# comment on and lock pull requests, including those opened from forks, and it must not run
+# contributor-controlled code to get it. It only invokes a pinned action with fixed inputs, so
+# it never checks out or executes the pull request's contents.
+#
+# Signatures are committed to this repository, on the `cla-signatures` branch — the action creates
+# that branch off the default branch on the first signature. That keeps the setup to repository
+# settings alone: nothing else to create, no personal access token, and no second repository to
+# keep in sync. Leaving `remote-organization-name` / `remote-repository-name` unset is what selects
+# this mode; setting either one switches the action to a token that can write to another repository.
+#
+# Repository setup:
+#   1. Leave `cla-signatures` out of branch protection — the action commits to it directly. The
+#      branch does not need to exist yet.
+#   2. Add the `cla` job to the required checks on the default branch. Without it the CLA is
+#      advisory and an unsigned pull request can still be merged.
+#   3. Adjust `path-to-document` if the repository is not the one set below.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, closed, synchronize]
+
+# Serialised per pull request rather than cancelled: every run writes the shared signature file,
+# and dropping one would silently lose a signature. Two runs reading it at once would also
+# collide on the write, because the file is updated through the Contents API.
+concurrency:
+  group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  # Signatures are committed to the `cla-signatures` branch of this repository, so `contents`
+  # has to be writable. `statuses: write` is what lets the action fail and pass the pull
+  # request's status check, and `issues: write` locks the pull request after it is merged.
+  contents: write
+  issues: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: CLA Assistant
+        if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA') || github.event_name == 'pull_request_target'
+        uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Use `HEAD` instead of a branch name so the link follows the repository's default
+          # branch without hardcoding it; a wrong name here 404s the link the contributor is
+          # asked to read, which nothing in CI can catch.
+          path-to-document: https://github.com/inclusionAI/ling-harness/blob/HEAD/CLA.md
+          path-to-signatures: signatures/version1/cla.json
+          # Must stay unprotected: the action commits the signatures straight to it.
+          branch: cla-signatures
+          # Locks the pull request once merged, so a late comment cannot reopen the signature
+          # discussion on a closed pull request.
+          lock-pullrequest-aftermerge: true
+          # Accounts that must not be asked to sign: they cannot sign, and every pull request
+          # they open would otherwise be blocked.
+          allowlist: dependabot[bot],github-actions[bot]

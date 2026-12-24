@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# LingCode fork-identity guard — runs after `git merge` (incl. upstream origin/master sync).
+# Asserts the fork identity layer survived the merge. See scripts/check-lingcode-identity.mjs.
+echo "Running lingcode identity guard..."
+node scripts/check-lingcode-identity.mjs
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ lingcode identity guard FAILED — upstream may have reverted fork identity."
+  echo "   Reapply the fork identity renames the guard reports as missing, then re-run:"
+  echo "   npm run check:lingcode-identity"
+  exit 1
+fi
+
+echo "✅ lingcode identity invariants hold."

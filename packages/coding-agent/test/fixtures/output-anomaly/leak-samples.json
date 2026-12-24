@@ -1,0 +1,42 @@
+[
+ {
+  "label": "sample-1",
+  "session": "main",
+  "finish": "tool_calls",
+  "size": 318,
+  "complete_frame": true,
+  "content": "<tool_call>Write\n<arg_key>file_path</arg_key>\n<arg_value>/workspace/demo/config.json</arg_value><arg_key>content</arg_key>\n<arg_value>{\n\t\"name\": \"demo\",\n\t\"private\": true,\n\t\"scripts\": {\n\t\t\"test\": \"node --test\"\n\t}\n}\n</arg_value>\n</tool_call>"
+ },
+ {
+  "label": "sample-2",
+  "session": "main",
+  "finish": "tool_calls",
+  "size": 214,
+  "complete_frame": false,
+  "content": "<tool_call>Bash\n<arg_key>command</arg_key>\n<arg_value>ls -la /workspace/demo | head -20; echo \"---\"; grep -rn \"demo\" /workspace/demo/src | head</arg_value><arg_key>description</arg_key>\n<arg_value>List demo files and search for references"
+ },
+ {
+  "label": "sample-3",
+  "session": "review",
+  "finish": "tool_calls",
+  "size": 276,
+  "complete_frame": true,
+  "content": "<tool_call>Write\n<arg_key>file_path</arg_key>\n<arg_value>/tmp/demo-probe.js</arg_value><arg_key>content</arg_key>\n<arg_value>const fs = require('node:fs');\nconsole.log('exists=' + fs.existsSync('/tmp/demo.txt'));\n</arg_value>\n</tool_call>"
+ },
+ {
+  "label": "sample-4",
+  "session": "review",
+  "finish": "stop",
+  "size": 173,
+  "complete_frame": false,
+  "content": "### Summary: Demo check\n**Command:**\n  node --test tests/demo.test.ts 2>&1 | head -40</arg_value>\n</tool_call>"
+ },
+ {
+  "label": "sample-5",
+  "session": "main",
+  "finish": "tool_calls",
+  "size": 191,
+  "complete_frame": true,
+  "content": "<tool_call>Trim\n<arg_key>OldString</arg_key>\n<arg_value>before</arg_value><arg_key>NewString</arg_key>\n<arg_value>after</arg_value>\n</tool_call>"
+ }
+]

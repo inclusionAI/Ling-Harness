@@ -1,0 +1,14 @@
+{
+	// extensions/** 不在根 tsconfig 的 include 里(它只收 src/test/examples),扩展源码此前只有被
+	// 测试 import 到才会进类型检查程序 —— 没被任何测试直接 import 的文件(如 subagent/index.ts)
+	// 从未被检查过,TS18048 一类的错只能靠编辑器发现。本 project 单独把该目录全量纳入。
+	"extends": "./tsconfig.json",
+	"include": [
+		"packages/coding-agent/extensions/**/*.ts",
+		// 环境声明兜底(如 src/bun/quickjs-wasm.d.ts 的 `declare module "quickjs-wasi/quickjs.wasm"`):
+		// 扩展经 paths 把 @earendil-works/pi-* 解析到各包 src,那些 src 依赖这些 ambient 声明;
+		// 不带进来会凭空报一堆 TS7016(缺声明文件)。
+		"packages/*/src/**/*.d.ts"
+	],
+	"exclude": ["**/dist/**"]
+}

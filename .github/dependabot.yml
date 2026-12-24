@@ -1,0 +1,17 @@
+# Only GitHub Actions is tracked here. The workflows pin every action to a commit
+# SHA, so nothing else will move them, and a stale action is a real risk.
+#
+# npm is deliberately absent: dependencies are pinned exactly (see .npmrc), the repo
+# regularly merges upstream pi, and automated version PRs would fight that merge
+# cadence rather than help it. Dependency upgrades are done by hand, with `npm run
+# check` and a production audit before each release.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 3

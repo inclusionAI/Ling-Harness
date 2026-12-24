@@ -1,0 +1,58 @@
+name: CI
+
+# LingCode: upstream triggers on main only. Trigger on both main and master so
+# repositories using either default branch name run CI.
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-check-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev fd-find ripgrep
+          sudo ln -s $(which fdfind) /usr/local/bin/fd
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # Supply-chain gate (SCA): audit the production tree on every push/PR. Dev-only
+      # advisories stay out of scope — they never enter the released artifacts, because the
+      # release build installs with `npm ci` and packs from the source archive. Full-tree
+      # auditing (including the dev toolchain and package signatures) runs on a schedule in
+      # npm-audit.yml.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Build
+        run: npm run build
+
+      - name: Check
+        run: npm run check
+
+      # LingCode: not part of `npm run check` (that line is upstream-tracked), so CI runs
+      # it separately. It fails when a merge reintroduces upstream pi identity.
+      - name: Check fork identity
+        run: npm run check:lingcode-identity
+
+      - name: Test
+        run: npm test

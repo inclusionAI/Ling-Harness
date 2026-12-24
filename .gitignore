@@ -1,0 +1,55 @@
+node_modules/
+dist/
+.artifacts/
+*.log
+.DS_Store
+*.tsbuildinfo
+# packages/*/node_modules/
+packages/*/dist/
+packages/*/dist-chrome/
+packages/*/dist-firefox/
+# The generated model catalog in packages/ai/src/providers/data/ is tracked on purpose: it pins
+# the catalog the tests expect, so a checkout builds and checks without fetching models.dev.
+# Regenerate it deliberately (npm run generate-models) and review the diff.
+packages/ai/src/providers/.model-generation-*/
+*.cpuprofile
+
+# Environment
+.env
+
+# Editor files
+.vscode/
+*.code-workspace
+.zed/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# Package specific
+.npm/
+coverage/
+.nyc_output/
+.pi_config/
+tui-debug.log
+compaction-results/
+.opencode/
+syntax.jsonl
+out.jsonl
+pi-*.html
+out.html
+packages/coding-agent/binaries/
+# fd/rg fetched by scripts/prepare-bundled-tools.mjs for source runs
+packages/coding-agent/bin/
+todo.md
+plans/
+.lingcode/hf-sessions/
+.lingcode/hf-sessions-backup/
+collect.sh
+docs_local/
+scripts_local/
+.tmp/
+
+# Local-only agent rules file; AGENTS.md is the tracked source of truth.
+CLAUDE.md
