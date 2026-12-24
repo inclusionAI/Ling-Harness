@@ -1,0 +1,16 @@
+packages/coding-agent/extensions/lingcode/bg-shell/index.ts
+  h_52c32155d817c7 622-624,626-644,646-651,654-668
+packages/coding-agent/test/bg-shell.test.ts
+  h_52c32155d817c7 690
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c1020cf3eb1b64f0212e989a742388f349157476",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
