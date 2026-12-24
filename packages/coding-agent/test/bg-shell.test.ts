@@ -687,7 +687,7 @@ describe("BashBgStatus 拉取工具", () => {
 		const ext = loadExtension();
 		ext.fire("session_start", { reason: "startup" }, extCtx);
 		expect(await statusOf(ext, {})).toContain("No background tasks");
-		const startResult = await runBash({ command: `echo status-marker`, run_in_background: true }, extCtx);
+		const startResult = await runBash({ command: `sleep 1; echo status-marker`, run_in_background: true }, extCtx);
 		const taskId = startResult.details.taskId as string;
 		const runningText = await statusOf(ext, {});
 		expect(runningText).toMatch(/1 running/);
