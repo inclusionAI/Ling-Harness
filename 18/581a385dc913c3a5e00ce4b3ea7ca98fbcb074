@@ -1,0 +1,14 @@
+.github/workflows/build-binaries.yml
+  h_52c32155d817c7 29-33,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "18581a385dc913c3a5e00ce4b3ea7ca98fbcb074",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
