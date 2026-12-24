@@ -20,9 +20,13 @@ name: CLA Assistant
 # Repository setup:
 #   1. Leave `cla-signatures` out of branch protection — the action commits to it directly. The
 #      branch does not need to exist yet.
-#   2. Add the `cla` job to the required checks on the default branch. Without it the CLA is
+#   2. On a public repository GitHub blocks `pull_request_target` by default: create an Actions
+#      policy (Settings → Actions → Policies) targeting `.github/workflows/cla.yml` with
+#      "Restrict events" allowing `pull_request_target` and `issue_comment`. Without it every
+#      `pull_request_target` run ends as startup_failure and no CLA check is ever posted.
+#   3. Add the `cla` job to the required checks on the default branch. Without it the CLA is
 #      advisory and an unsigned pull request can still be merged.
-#   3. Adjust `path-to-document` if the repository is not the one set below.
+#   4. Adjust `path-to-document` if the repository is not the one set below.
 
 on:
   issue_comment:
