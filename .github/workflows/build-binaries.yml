@@ -26,10 +26,11 @@ jobs:
   # a draft release first; cleanup removes the draft if later publishing fails.
   # Linux runner: bun 1.4.4 cross-compiles darwin-arm64 with a valid ad-hoc
   # signature (build-binaries.sh only re-signs when codesign is present), so the
-  # cheap runner is enough. smoke-test-binaries runs the darwin archive on
-  # macos-15 (arm64) before anything is staged, which is what catches a bad
-  # signature. macos-15 rather than macos-latest: the newest arm64 image is
-  # capacity-constrained and left the job queued until runner acquisition failed.
+  # cheap runner is enough. smoke-test-binaries runs the darwin archive before
+  # anything is staged, which is what catches a bad signature. The macOS leg
+  # uses the Intel image: the arm64 macOS hosted runners (macos-latest,
+  # macos-15) sat queued for 15+ minutes and then failed to be acquired, so the
+  # gate would never go green; darwin-arm64 is verified on an Apple Silicon host.
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -133,7 +134,7 @@ jobs:
       matrix:
         runner:
           - ubuntu-latest
-          - macos-15
+          - macos-15-intel
           - windows-latest
     permissions:
       actions: read
