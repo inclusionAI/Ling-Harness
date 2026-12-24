@@ -1,0 +1,20 @@
+.gitleaks.toml
+  h_52c32155d817c7 14-18
+packages/coding-agent/extensions/lingcode/subagent/statusline.ts
+  h_52c32155d817c7 23-24,65
+packages/coding-agent/test/bg-shell.test.ts
+  h_52c32155d817c7 114,277,587
+packages/coding-agent/test/subagent-statusline.test.ts
+  h_52c32155d817c7 10-15,40-42,51,63,71,186,228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b70fbe3c7fdd42971ac445985f1897c72faeb191",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
