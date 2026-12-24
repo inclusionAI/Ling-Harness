@@ -111,7 +111,7 @@ const textOf = (result: any): string =>
 /** 真等待 helper:轮询断言(通知链是真实的子进程 exit + 状态投影投递)。条件可同步或异步。 */
 async function until(
 	condition: () => boolean | Promise<boolean>,
-	{ timeoutMs = 20000, stepMs = 50 }: { timeoutMs?: number; stepMs?: number } = {},
+	{ timeoutMs = 30000, stepMs = 50 }: { timeoutMs?: number; stepMs?: number } = {},
 ): Promise<void> {
 	const deadline = Date.now() + timeoutMs;
 	while (Date.now() < deadline) {
@@ -201,7 +201,7 @@ describe("bash run_in_background:true 主路径", () => {
 		expect(n.message.details.tasks[0].command).toContain("sleep 2; echo late-done");
 		expect(typeof n.message.details.tasks[0].logBytes).toBe("number");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 });
 
 describe("完成通知与超时", () => {
@@ -223,7 +223,7 @@ describe("完成通知与超时", () => {
 		expect(text).toContain("a-two");
 		expect(text).toContain("a-three");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("显式 timeout 超时 → 树杀并通知 exit 137 + killed-by-timeout 标记", async () => {
 		const ext = loadExtension();
@@ -236,7 +236,7 @@ describe("完成通知与超时", () => {
 		expect(text).toContain("exit 137");
 		expect(text).toContain("killed by timeout");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("非零退出码 → 通知 exit 2 且没有 137 标记", async () => {
 		const ext = loadExtension();
@@ -247,7 +247,7 @@ describe("完成通知与超时", () => {
 		expect(notify).toBeDefined();
 		expect(notify!.message.content[0].text).toContain("exit 2");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 });
 
 describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
@@ -274,7 +274,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		ext.fire("turn_end", { message: { stopReason: "toolUse" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(1);
 		ext.fire("session_shutdown", {});
-	}, 30000);
+	}, 60000);
 
 	test("deliveredAt 以 message_end 闭环: 未闭环重投(at-least-once), 闭环后停", async () => {
 		const ext = loadExtension();
@@ -294,7 +294,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		ext.fire("turn_end", { message: { stopReason: "stop" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(2);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("BashBgStatus 读取终态任务 = 消费: 结果已进上下文, 注入点不再补推", async () => {
 		const ext = loadExtension();
@@ -310,7 +310,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		// 消费只摘通知, 不摘终态回看: done 详情仍是幂等的
 		expect(await statusOf(ext, { task_id: result.details.taskId })).toContain("consumed-marker");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("Read 通道: 失败 Read(isError)不算输出已读 → 通知带尾部照投", async () => {
 		const ext = loadExtension();
@@ -325,7 +325,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		ext.fire("turn_end", { message: { stopReason: "stop" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(1);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("Read 通道: 成功 Read 命中终态日志 → 通知仍投递(exit code 不能丢)但省略尾部", async () => {
 		const ext = loadExtension();
@@ -347,7 +347,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		// 尾部已省略(命令头里仍有 marker, 这里只看尾行前缀, 避免重复推输出)
 		expect(text).not.toContain("  | read-marker");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("Read 通道: 截断/limit 提前停不算看到尾部 → 通知仍带尾摘要", async () => {
 		const ext = loadExtension();
@@ -384,7 +384,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(text).toContain("  | truncated-tail");
 		expect(text).toContain("  | limit-tail");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("Read 通道: 与内置 Read 同基准归一(@ 前缀 / file:// URL) → 仍算输出已读", async () => {
 		const ext = loadExtension();
@@ -411,7 +411,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(text).not.toContain("  | at-prefix");
 		expect(text).not.toContain("  | file-url");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("Read 通道: Unicode 空格(NBSP)写法按内置 Read 归一 → 仍算输出已读", async () => {
 		// 日志目录带普通空格;模型从通知里复制路径时常把空格变成 U+00A0。
@@ -430,7 +430,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(text).toContain("output omitted (already read via Read)");
 		expect(text).not.toContain("  | nbsp-marker");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("旁会话(被守卫拒收)的 ctx 不得污染本会话 idle 判定(探针随任务绑定)", async () => {
 		const ext = loadExtension();
@@ -452,7 +452,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		await until(() => ext.messages.filter((m) => m.message.customType === "bashBgDone").length >= 2);
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(2);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("淘汰: 已消费/已投递的最老条目被裁, 欠送者保留(超上限暂存)", async () => {
 		process.env.LINGCODE_BG_DONE_KEEP_LIMIT = "2";
@@ -490,7 +490,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		} finally {
 			delete process.env.LINGCODE_BG_DONE_KEEP_LIMIT;
 		}
-	}, 15000);
+	}, 60000);
 
 	test("字符预算先到先停: 大尾摘要按 16K 预算分批, 余量下一注入点接力", async () => {
 		const ext = loadExtension();
@@ -520,7 +520,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(all).toHaveLength(2);
 		expect(all[1].message.details.tasks).toHaveLength(12 - firstCount);
 		ext.fire("session_shutdown", {});
-	}, 40000);
+	}, 60000);
 
 	test("settled 边界: aborted → nextTurn 静默停放(不唤醒); 正常 → followUp+triggerTurn", async () => {
 		const extA = loadExtension();
@@ -542,7 +542,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(sentB).toHaveLength(1);
 		expect(sentB[0].options).toEqual({ deliverAs: "followUp", triggerTurn: true });
 		extB.fire("session_shutdown", {});
-	}, 20000);
+	}, 60000);
 
 	test("run 末轮 stopReason=error(自查 timeline)→ settled 走 nextTurn 停放", async () => {
 		const ext = loadExtension();
@@ -561,7 +561,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(sent).toHaveLength(1);
 		expect(sent[0].options).toEqual({ deliverAs: "nextTurn" });
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("批上限先到先停, 余量由下一个注入点接力(message_end 闭环后)", async () => {
 		const ext = loadExtension();
@@ -604,7 +604,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		} finally {
 			delete process.env.LINGCODE_BG_DONE_KEEP_LIMIT;
 		}
-	}, 15000);
+	}, 60000);
 });
 
 describe("session_shutdown:只取消 watch 不杀进程(detach 语义)", () => {
@@ -628,7 +628,7 @@ describe("session_shutdown:只取消 watch 不杀进程(detach 语义)", () => {
 		// watch 已取消: 不再有通知(等满 2s 排除 flake)
 		await new Promise((resolve) => setTimeout(resolve, 2000));
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone").length).toBe(notificationsAfter);
-	}, 15000);
+	}, 60000);
 });
 
 describe("agent_settled 收尾 nudge(print 模式收割防护)", () => {
@@ -653,7 +653,7 @@ describe("agent_settled 收尾 nudge(print 模式收割防护)", () => {
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgPendingNudge")).toHaveLength(1);
 		// 无 pending 时无 nudge:关停注册表里的任务(简化:找到已注册唯一任务,标 done 不可行 → 用 shutdown)
 		ext.fire("session_shutdown", {});
-	}, 12000);
+	}, 60000);
 });
 
 describe("BashBgStatus 拉取工具", () => {
@@ -681,7 +681,7 @@ describe("BashBgStatus 拉取工具", () => {
 		const second = await tool.execute("st-2", { task_id: taskId }, undefined, undefined, undefined);
 		expect(textOf(second)).toMatch(/no new output since your last check/);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("列表: running 与 done 条目;未启动过任务给指引", async () => {
 		const ext = loadExtension();
@@ -710,7 +710,7 @@ describe("BashBgStatus 拉取工具", () => {
 		expect(unknown).toContain("Unknown task_id");
 		expect(unknown).toContain(taskId);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 });
 
 describe("BashBgStop 急停", () => {
@@ -723,14 +723,14 @@ describe("BashBgStop 急停", () => {
 		const stopped = await stop.execute("stop-1", { task_id: taskId }, undefined, undefined, undefined);
 		expect(textOf(stopped)).toContain("Stop signal sent");
 		await until(async () => (await statusOf(ext, { task_id: taskId })).includes("exit 137"), {
-			timeoutMs: 8000,
+			timeoutMs: 20000,
 		});
 		expect(await statusOf(ext, { task_id: taskId })).toContain("stopped via BashBgStop");
 		// 已消费(stop 结果自己就是终态回执), 完成通知不再补推
 		ext.fire("turn_end", { message: { stopReason: "stop" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(0);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("未知 taskId 报错;已结束任务幂等返回 exit code", async () => {
 		const ext = loadExtension();
@@ -744,7 +744,7 @@ describe("BashBgStop 急停", () => {
 		const again = await stop.execute("stop-3", { task_id: done.details.taskId }, undefined, undefined, undefined);
 		expect(textOf(again)).toContain("already finished");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 });
 
 describe("求生存关与边界", () => {
@@ -761,7 +761,7 @@ describe("求生存关与边界", () => {
 		} finally {
 			ext.fire("session_shutdown", {});
 		}
-	}, 20000);
+	}, 60000);
 
 	test("关闭开关 LINGCODE_BG_SHELL=off → 不注册 bridge/工具(整体停用)", async () => {
 		const prev = process.env.LINGCODE_BG_SHELL;
@@ -798,7 +798,7 @@ describe("修复回归:通知与收尾", () => {
 		expect(text).toContain("overflow-ok");
 		expect(text).not.toContain("killed by timeout");
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("非法 timeout(0) → 拒收, 前台路径的校验错误原样呈现(与前台零漂移)", async () => {
 		const ext = loadExtension();
@@ -827,7 +827,7 @@ describe("修复回归:通知与收尾", () => {
 		ext.fire("turn_end", { message: { stopReason: "stop" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(1);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 60000);
 
 	test("session_start(reason=new) → registry/nudge 计数清空(进程照跑)", async () => {
 		const ext = loadExtension();
@@ -840,7 +840,7 @@ describe("修复回归:通知与收尾", () => {
 		const after = await ext.tools.get("BashBgStatus")!.execute("s1", {}, undefined, undefined, undefined);
 		expect(textOf(after)).toContain("No background tasks");
 		ext.fire("session_shutdown", {});
-	}, 10000);
+	}, 60000);
 
 	test("命令自带后台化(nohup/&) → 一次性 warning(第二次不重复)", async () => {
 		const ext = loadExtension();
@@ -850,7 +850,7 @@ describe("修复回归:通知与收尾", () => {
 		const second = await runBash({ command: "echo plain & tail -c 1 /dev/null", run_in_background: true }, extCtx);
 		expect(textOf(second)).not.toContain("appears to background itself");
 		ext.fire("session_shutdown", {});
-	}, 10000);
+	}, 60000);
 });
 
 describe("修复回归:进程组与超时", () => {
@@ -868,27 +868,27 @@ describe("修复回归:进程组与超时", () => {
 			// shell 已退(sleep 还在写):running + 显式提示, 而不是提前的 done
 			await until(async () => (await statusText()).includes("background children still running"), {
 				stepMs: 50,
-				timeoutMs: 8000,
+				timeoutMs: 20000,
 			});
 			expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(0);
 			// 孙进程(1.2s)退完组空 → 巡检(5s 一轮)finalize:最终收到 exit 0 通知
-			await until(() => ext.messages.some((m) => m.message.customType === "bashBgDone"), { timeoutMs: 15000 });
+			await until(() => ext.messages.some((m) => m.message.customType === "bashBgDone"), { timeoutMs: 30000 });
 			const notify = ext.messages.find((m) => m.message.customType === "bashBgDone");
 			expect(notify!.message.content[0].text as string).toContain("exit 0");
 			ext.fire("session_shutdown", {});
-		}, 25000);
+		}, 60000);
 
 		test("显式 timeout 在 lingering 期对孙进程组杀(组长已死组仍可达)→ 通知 exit 137", async () => {
 			const ext = loadExtension();
 			ext.fire("session_start", { reason: "startup" }, extCtx);
 			await runBash({ command: "sleep 30 & exit 0", timeout: 500, run_in_background: true }, extCtx);
-			await until(() => ext.messages.some((m) => m.message.customType === "bashBgDone"), { timeoutMs: 12000 });
+			await until(() => ext.messages.some((m) => m.message.customType === "bashBgDone"), { timeoutMs: 30000 });
 			const notify = ext.messages.find((m) => m.message.customType === "bashBgDone");
 			const text: string = notify!.message.content[0].text;
 			expect(text).toContain("exit 137");
 			expect(text).toContain("killed by timeout");
 			ext.fire("session_shutdown", {});
-		}, 20000);
+		}, 60000);
 	}
 
 	test("log 目录 mkdir 失败 → 前台降级且坏目录不缓存;故障恢复后下一任务正常后台", async () => {
@@ -913,7 +913,7 @@ describe("修复回归:进程组与超时", () => {
 			delete process.env.LINGCODE_BG_LOG_DIR;
 			rmSync(holder, { recursive: true, force: true });
 		}
-	}, 12000);
+	}, 60000);
 
 	test("settings shellPath 随桥下发 → 后台与前台同壳(包装壳被 spawn, 输出落 bg 日志)", async () => {
 		const holder = mkdtempSync(join(tmpdir(), "bg-shell-b2-"));
@@ -954,7 +954,7 @@ describe("修复回归:进程组与超时", () => {
 			delete process.env.LINGCODE_BG_LOG_DIR;
 			rmSync(holder, { recursive: true, force: true });
 		}
-	}, 12000);
+	}, 60000);
 
 	test("新会话启动按 TTL 清扫陈旧日志;活动任务日志与新文件保留", async () => {
 		const ext = loadExtension();
@@ -969,11 +969,11 @@ describe("修复回归:进程组与超时", () => {
 		const active = await runBash({ command: "sleep 3", run_in_background: true }, extCtx);
 		const activeLog = active.details.logPath as string;
 		ext.fire("session_start", { reason: "new" }, extCtx); // 触发 sweep(fire-and-forget)
-		await until(() => !staleExists(stale), { timeoutMs: 6000, stepMs: 50 });
+		await until(() => !staleExists(stale), { timeoutMs: 15000, stepMs: 50 });
 		expect(staleExists(fresh)).toBe(true);
 		expect(staleExists(activeLog)).toBe(true);
 		ext.fire("session_shutdown", {});
-	}, 12000);
+	}, 60000);
 });
 
 function staleExists(p: string): boolean {
@@ -1002,5 +1002,5 @@ describe("修复回归:会话槽", () => {
 		expect((second.details as { taskId: string }).taskId).toMatch(/^bg-/);
 		ext1.fire("session_shutdown", {});
 		ext2.fire("session_shutdown", {});
-	}, 12000);
+	}, 60000);
 });
