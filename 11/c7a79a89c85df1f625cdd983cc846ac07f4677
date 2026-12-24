@@ -1,0 +1,34 @@
+THIRD_PARTY_NOTICES.md
+  h_52c32155d817c7 12,16,20,31-46,48-50,57,81-83,86-87,89,107,118,137,147,149,155,169
+package-lock.json
+  h_52c32155d817c7 882-887,3756-3758,3989,4680-4682,4777,4800-5233,5295,5297,5303,5306,5399-5429,5439-5482
+package.json
+  h_52c32155d817c7 62,69
+packages/ai/package.json
+  h_52c32155d817c7 64
+packages/coding-agent/THIRD_PARTY_NOTICES.md
+  h_52c32155d817c7 12,16,20,31-46,48-50,57,81-83,86-87,89,107,118,137,147,149,155,169
+packages/coding-agent/install-lock/package-lock.json
+  h_52c32155d817c7 106,191,193,199,202,217-222,645-647,784-786,789,791,983-985,988-989,992,1104-1106,1140-1142,1198-1200,1294-1296,1328-1761
+packages/coding-agent/install-lock/package.json
+  h_52c32155d817c7 10
+packages/coding-agent/npm-shrinkwrap.json
+  h_52c32155d817c7 18,20,26,29,133,206-211,634-636,773-775,778,780,972-974,977-978,981,1093-1095,1129-1131,1187-1189,1283-1285,1317-1750
+packages/coding-agent/package.json
+  h_52c32155d817c7 52,54,60,63,69
+scripts/generate-coding-agent-install-lock.mjs
+  h_52c32155d817c7 19
+scripts/generate-coding-agent-shrinkwrap.mjs
+  h_52c32155d817c7 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "11c7a79a89c85df1f625cdd983cc846ac07f4677",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
