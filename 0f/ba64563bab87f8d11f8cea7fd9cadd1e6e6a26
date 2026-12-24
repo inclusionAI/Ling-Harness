@@ -1,0 +1,20 @@
+.github/workflows/build-binaries.yml
+  h_52c32155d817c7 54,122,152,157,242
+.github/workflows/ci.yml
+  h_52c32155d817c7 24
+.github/workflows/cla.yml
+  h_52c32155d817c7 23-27,29
+.github/workflows/npm-audit.yml
+  h_52c32155d817c7 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "0fba64563bab87f8d11f8cea7fd9cadd1e6e6a26",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
