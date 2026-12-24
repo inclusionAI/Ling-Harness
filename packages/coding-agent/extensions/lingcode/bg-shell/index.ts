@@ -558,15 +558,6 @@ export default function bgShell(pi: ExtensionAPI) {
 			await logHandle.close().catch(() => {});
 			return undefined;
 		}
-		// fd 已被子进程接管 posix_spawn/新建进程时 dup, 父侧即可关。
-		await logHandle.close().catch(() => {});
-		if (commandFromStdin) {
-			child.stdin?.on("error", () => {});
-			child.stdin?.end(start.command);
-		}
-		// 不持留父进程 event loop(头注 spawn 生命周期)。
-		child.unref();
-
 		const task: BgTask = {
 			taskId,
 			command: start.command,
@@ -628,41 +619,53 @@ export default function bgShell(pi: ExtensionAPI) {
 			finalize();
 		});
 
-		// 显式 timeout 才生效(见头注语义 1, 校验+钳制已前置);树杀对整个产出组(含孙进程)。
-		if (timeoutMs !== undefined) {
-			task.timeoutHandle = setTimeout(() => {
-				if (task.done) return;
-				task.timedOut = true;
-				task.killedByUs = true;
-				const pgid = taskPgid(task);
-				if (pgid !== undefined) killProcessTree(pgid);
-				// shell 在场则它的 'exit'(SIGKILL)会 finalize;lingering 时组内成员被杀,
-				// 巡检探测到组空后 finalize, 终态经 killedByUs 呈现 137。
-			}, timeoutMs);
-			task.timeoutHandle.unref?.();
+		if (commandFromStdin) {
+			child.stdin?.on("error", () => {});
+			child.stdin?.end(start.command);
 		}
-
-		// 体量巡检:fd 直写没有流钩子, 周期 stat(unref;进程退出后自然消散);
-		// 同轮承担 lingering 的组探测(shell 已退、组未空时等组)。
-		task.sizeMonitor = setInterval(() => {
-			if (task.done) {
-				clearTaskHandles(task);
-				return;
+		// 不持留父进程 event loop(头注 spawn 生命周期)。
+		child.unref();
+		// fd 已被子进程接管 posix_spawn/新建进程时 dup, 父侧即可关。
+		// 必须在挂好 exit/error 监听之后再 await: 极短命令可能在 close 期间退出,
+		// 监听缺位会丢 'exit' 事件, 任务永远停在 running。
+		await logHandle.close().catch(() => {});
+		if (!task.done) {
+			// 显式 timeout 才生效(见头注语义 1, 校验+钳制已前置);树杀对整个产出组(含孙进程)。
+			if (timeoutMs !== undefined) {
+				task.timeoutHandle = setTimeout(() => {
+					if (task.done) return;
+					task.timedOut = true;
+					task.killedByUs = true;
+					const pgid = taskPgid(task);
+					if (pgid !== undefined) killProcessTree(pgid);
+					// shell 在场则它的 'exit'(SIGKILL)会 finalize;lingering 时组内成员被杀,
+					// 巡检探测到组空后 finalize, 终态经 killedByUs 呈现 137。
+				}, timeoutMs);
+				task.timeoutHandle.unref?.();
 			}
-			if (task.shellExited) {
-				const pgid = taskPgid(task);
-				if (pgid === undefined || !processGroupAlive(pgid)) {
-					finalize(); // 产出组空:真终态(通知此刻对齐"输出真的停了")
+
+			// 体量巡检:fd 直写没有流钩子, 周期 stat(unref;进程退出后自然消散);
+			// 同轮承担 lingering 的组探测(shell 已退、组未空时等组)。
+			task.sizeMonitor = setInterval(() => {
+				if (task.done) {
+					clearTaskHandles(task);
 					return;
 				}
-			}
-			void stat(task.outPath)
-				.then((s) => {
-					if (s.size > BG_MAX_LOG_BYTES) killForSize(task);
-				})
-				.catch(() => {});
-		}, BG_SIZE_WATCH_MS);
-		task.sizeMonitor.unref?.();
+				if (task.shellExited) {
+					const pgid = taskPgid(task);
+					if (pgid === undefined || !processGroupAlive(pgid)) {
+						finalize(); // 产出组空:真终态(通知此刻对齐"输出真的停了")
+						return;
+					}
+				}
+				void stat(task.outPath)
+					.then((s) => {
+						if (s.size > BG_MAX_LOG_BYTES) killForSize(task);
+					})
+					.catch(() => {});
+			}, BG_SIZE_WATCH_MS);
+			task.sizeMonitor.unref?.();
+		}
 
 		const lines: string[] = [
 			"Running in background. You will be notified when it completes — do not poll.",

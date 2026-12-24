@@ -20,8 +20,8 @@ export const SUBAGENT_STATUS_TICK_MS = 5000;
 /** 描述截断上限(单行预算)。 */
 const DESCRIPTION_CAP = 48;
 
-/** 行首圆点(darwin ⏺ / 其他 ●)。 */
-const STATUS_BULLET = process.platform === "darwin" ? "⏺" : "●";
+/** 行首圆点(darwin ⏺ / 其他 ●)。导出供测试按平台断言,不要写死符号。 */
+export const SUBAGENT_STATUS_BULLET = process.platform === "darwin" ? "⏺" : "●";
 
 /** `42s` / `1m 12s` / `1h 02m`(人类化口径,秒级截断)。 */
 export function formatElapsed(ms: number): string {
@@ -62,7 +62,7 @@ export function subagentStatusLine(tasks: Iterable<SubTask>, now: number): strin
 			primary.description.length > DESCRIPTION_CAP
 				? `${primary.description.slice(0, DESCRIPTION_CAP)}…`
 				: primary.description;
-		parts.push(`${STATUS_BULLET} ${description} · ${formatElapsed(Math.max(0, now - primary.startedAt))}`);
+		parts.push(`${SUBAGENT_STATUS_BULLET} ${description} · ${formatElapsed(Math.max(0, now - primary.startedAt))}`);
 		if (running.length > 1) parts.push(`+${running.length - 1}`);
 	}
 	if (unread > 0) parts.push(`unread ${unread}`);

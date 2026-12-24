@@ -9,15 +9,15 @@ This file is generated from the production dependency tree. Regenerate it with:
 node scripts/generate-third-party-notices.mjs
 ```
 
-Summary: 148 components across 7 distinct licenses.
+Summary: 143 components across 7 distinct licenses.
 
 | License | Components |
 |---|---|
-| MIT | 72 |
+| MIT | 66 |
 | Apache-2.0 | 48 |
 | BSD-3-Clause | 14 |
 | ISC | 7 |
-| BlueOak-1.0.0 | 5 |
+| BlueOak-1.0.0 | 6 |
 | 0BSD | 1 |
 | Unlicense | 1 |
 
@@ -27,36 +27,34 @@ Summary: 148 components across 7 distinct licenses.
 |---|---|---|---|
 | @anthropic-ai/sdk | 0.91.1 | MIT | Copyright (c) Anthropic <support@anthropic.com> |
 | @aws-crypto/crc32 | 5.2.0 | Apache-2.0 | Copyright (c) AWS Crypto Tools Team |
-| @aws-crypto/sha256-browser | 5.2.0 | Apache-2.0 | Copyright (c) AWS Crypto Tools Team |
-| @aws-crypto/sha256-js | 5.2.0 | Apache-2.0 | Copyright (c) AWS Crypto Tools Team |
-| @aws-crypto/supports-web-crypto | 5.2.0 | Apache-2.0 | Copyright (c) AWS Crypto Tools Team |
 | @aws-crypto/util | 5.2.0 | Apache-2.0 | Copyright (c) AWS Crypto Tools Team |
-| @aws-sdk/client-bedrock-runtime | 3.1048.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/core | 3.974.11 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-env | 3.972.37 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-http | 3.972.39 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-ini | 3.972.41 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-login | 3.972.41 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-node | 3.972.42 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-process | 3.972.37 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-sso | 3.972.41 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/credential-provider-web-identity | 3.972.41 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/eventstream-handler-node | 3.972.16 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/middleware-eventstream | 3.972.12 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/middleware-websocket | 3.972.19 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/nested-clients | 3.997.9 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/signature-v4-multi-region | 3.996.27 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/token-providers | 3.1048.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/client-bedrock-runtime | 3.1195.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/core | 3.982.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-env | 3.972.91 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-http | 3.973.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-ini | 3.974.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-login | 3.973.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-node | 3.973.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-process | 3.972.91 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-sso | 3.974.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/credential-provider-web-identity | 3.973.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/eventstream-handler-node | 3.972.46 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/middleware-eventstream | 3.972.42 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/middleware-websocket | 3.972.73 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/nested-clients | 3.998.10 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/signature-v4-multi-region | 3.996.53 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/token-providers | 3.1197.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @aws-sdk/types | 3.973.8 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/util-locate-window | 3.965.5 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws-sdk/xml-builder | 3.972.24 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @aws/lambda-invoke-store | 0.2.4 | Apache-2.0 | Copyright (c) Amazon Web Services |
+| @aws-sdk/types | 3.975.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws-sdk/xml-builder | 3.972.45 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @aws/lambda-invoke-store | 0.3.0 | Apache-2.0 | Copyright (c) Amazon Web Services |
 | @babel/runtime | 7.29.2 | MIT | Copyright (c) The Babel Team (https://babel.dev/team) |
 | @cto.af/wtf8 | 0.0.5 | MIT | Copyright (c) Joe Hildebrand <joe-github@cursive.net> |
 | @earendil-works/gondolin | 0.14.0 | Apache-2.0 | — |
 | @earendil-works/gondolin-krun-runner-darwin-arm64 | 0.14.0 | Apache-2.0 | — |
 | @earendil-works/gondolin-krun-runner-linux-x64 | 0.14.0 | Apache-2.0 | — |
 | @google/genai | 1.52.0 | Apache-2.0 | — |
+| @isaacs/nonrecursive-glob-match | 1.1.10 | BlueOak-1.0.0 | — |
 | @mariozechner/clipboard | 0.3.9 | MIT | — |
 | @mariozechner/clipboard-darwin-arm64 | 0.3.9 | MIT | — |
 | @mariozechner/clipboard-darwin-universal | 0.3.9 | MIT | — |
@@ -68,7 +66,6 @@ Summary: 148 components across 7 distinct licenses.
 | @mariozechner/clipboard-linux-x64-musl | 0.3.9 | MIT | — |
 | @mariozechner/clipboard-win32-arm64-msvc | 0.3.9 | MIT | — |
 | @mariozechner/clipboard-win32-x64-msvc | 0.3.9 | MIT | — |
-| @nodable/entities | 2.1.0 | MIT | Copyright (c) Amit Gupta (https://solothought.com) |
 | @opentelemetry/api | 1.9.0 | Apache-2.0 | Copyright (c) OpenTelemetry Authors |
 | @protobufjs/aspromise | 1.1.2 | BSD-3-Clause | Copyright (c) Daniel Wirtz <dcode+protobufjs@dcode.io> |
 | @protobufjs/base64 | 1.1.2 | BSD-3-Clause | Copyright (c) Daniel Wirtz <dcode+protobufjs@dcode.io> |
@@ -81,12 +78,15 @@ Summary: 148 components across 7 distinct licenses.
 | @protobufjs/utf8 | 1.1.1 | BSD-3-Clause | Copyright (c) Daniel Wirtz <dcode+protobufjs@dcode.io> |
 | @silvia-odwyer/photon-node | 0.3.4 | Apache-2.0 | — |
 | @smithy/core | 3.24.3 | Apache-2.0 | Copyright (c) AWS Smithy Team |
-| @smithy/credential-provider-imds | 4.3.3 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @smithy/fetch-http-handler | 5.4.3 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @smithy/core | 3.43.3 | Apache-2.0 | Copyright (c) AWS Smithy Team |
+| @smithy/credential-provider-imds | 4.6.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @smithy/fetch-http-handler | 5.8.1 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @smithy/is-array-buffer | 2.2.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @smithy/node-http-handler | 4.7.3 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
-| @smithy/signature-v4 | 5.4.3 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @smithy/node-http-handler | 4.14.2 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
+| @smithy/signature-v4 | 5.7.6 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @smithy/types | 4.14.2 | Apache-2.0 | Copyright (c) AWS Smithy Team |
+| @smithy/types | 4.21.0 | Apache-2.0 | Copyright (c) AWS Smithy Team |
 | @smithy/util-buffer-from | 2.2.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @smithy/util-utf8 | 2.3.0 | Apache-2.0 | Copyright (c) AWS SDK for JavaScript Team |
 | @types/node | 22.19.19 | MIT | — |
@@ -104,20 +104,18 @@ Summary: 148 components across 7 distinct licenses.
 | cbor2 | 2.3.0 | MIT | Copyright (c) Joe Hildebrand |
 | chalk | 5.6.2 | MIT | — |
 | cpu-features | 0.0.10 | MIT | Copyright (c) Brian White <mscdex@mscdex.net> |
-| cross-spawn | 7.0.6 | MIT | Copyright (c) André Cruz <andre@moxy.studio> |
+| cross-spawn | 7.1.2 | MIT | Copyright (c) André Cruz <andre@moxy.studio> |
 | data-uri-to-buffer | 4.0.1 | MIT | Copyright (c) Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/) |
 | debug | 4.4.3 | MIT | Copyright (c) Josh Junon (https://github.com/qix-) |
 | diff | 8.0.4 | BSD-3-Clause | — |
 | ecdsa-sig-formatter | 1.0.11 | Apache-2.0 | Copyright (c) D2L Corporation |
 | extend | 3.0.2 | MIT | Copyright (c) Stefan Thomas <justmoon@members.fsf.org> (http://www.justmoon.net) |
-| fast-xml-builder | 1.2.0 | MIT | Copyright (c) Amit Gupta (https://solothought.com) |
-| fast-xml-parser | 5.7.3 | MIT | Copyright (c) Amit Gupta (https://solothought.com) |
 | fetch-blob | 3.2.0 | MIT | Copyright (c) Jimmy Wärting <jimmy@warting.se> (https://jimmy.warting.se) |
 | formdata-polyfill | 4.0.10 | MIT | Copyright (c) Jimmy Wärting |
 | gaxios | 7.1.4 | Apache-2.0 | Copyright (c) Google, LLC |
 | gcp-metadata | 8.1.2 | Apache-2.0 | Copyright (c) Google LLC |
 | get-east-asian-width | 1.6.0 | MIT | Copyright (c) Sindre Sorhus |
-| glob | 13.0.6 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/) |
+| glob | 14.0.6 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/) |
 | google-auth-library | 10.6.2 | Apache-2.0 | Copyright (c) Google Inc. |
 | google-logging-utils | 1.1.3 | Apache-2.0 | Copyright (c) Google API Authors |
 | graceful-fs | 4.2.11 | ISC | — |
@@ -136,7 +134,7 @@ Summary: 148 components across 7 distinct licenses.
 | long | 5.3.2 | Apache-2.0 | Copyright (c) Daniel Wirtz <dcode@dcode.io> |
 | lru-cache | 11.4.0 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> |
 | marked | 18.0.5 | MIT | Copyright (c) Christopher Jeffrey |
-| minimatch | 10.2.5 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me) |
+| minimatch | 11.0.12 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me) |
 | minipass | 7.1.3 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/) |
 | ms | 2.1.3 | MIT | — |
 | nan | 2.27.0 | MIT | — |
@@ -145,22 +143,20 @@ Summary: 148 components across 7 distinct licenses.
 | openai | 6.40.0 | Apache-2.0 | Copyright (c) OpenAI <support@openai.com> |
 | p-retry | 4.6.2 | MIT | Copyright (c) Sindre Sorhus |
 | partial-json | 0.1.7 | MIT | Copyright (c) Muspi Merol <me@promplate.dev> |
-| path-expression-matcher | 1.5.0 | MIT | Copyright (c) Amit Gupta (https://solothought.com) |
 | path-key | 3.1.1 | MIT | Copyright (c) Sindre Sorhus |
-| path-scurry | 2.0.2 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me) |
+| path-scurry | 3.0.3 | BlueOak-1.0.0 | Copyright (c) Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me) |
 | proper-lockfile | 4.1.2 | MIT | Copyright (c) André Cruz <andre@moxy.studio> |
-| protobufjs | 7.6.5 | BSD-3-Clause | Copyright (c) Daniel Wirtz <dcode+protobufjs@dcode.io> |
+| protobufjs | 7.6.6 | BSD-3-Clause | Copyright (c) Daniel Wirtz <dcode+protobufjs@dcode.io> |
 | quickjs-wasi | 3.6.2 | MIT | — |
 | retry | 0.12.0 | MIT | Copyright (c) Tim Koschützki <tim@debuggable.com> (http://debuggable.com/) |
 | retry | 0.13.1 | MIT | Copyright (c) Tim Koschützki <tim@debuggable.com> (http://debuggable.com/) |
 | safe-buffer | 5.2.1 | MIT | Copyright (c) Feross Aboukhadijeh |
 | safer-buffer | 2.1.2 | MIT | Copyright (c) Nikita Skovoroda |
-| semver | 7.8.0 | ISC | Copyright (c) GitHub Inc. |
+| semver | 7.8.6 | ISC | Copyright (c) GitHub Inc. |
 | shebang-command | 2.0.0 | MIT | Copyright (c) Kevin Mårtensson |
 | shebang-regex | 3.0.0 | MIT | Copyright (c) Sindre Sorhus |
 | signal-exit | 3.0.7 | ISC | Copyright (c) Ben Coe <ben@npmjs.com> |
 | ssh2 | 1.17.0 | MIT | Copyright (c) Brian White <mscdex@mscdex.net> |
-| strnum | 2.3.0 | MIT | Copyright (c) Amit Gupta (https://solothought.work/) |
 | ts-algebra | 2.0.0 | MIT | Copyright (c) Thomas Aribart |
 | tslib | 2.8.1 | 0BSD | Copyright (c) Microsoft Corp. |
 | tweetnacl | 0.14.5 | Unlicense | Copyright (c) TweetNaCl-js contributors |
@@ -170,8 +166,7 @@ Summary: 148 components across 7 distinct licenses.
 | undici-types | 6.21.0 | MIT | — |
 | web-streams-polyfill | 3.3.3 | MIT | Copyright (c) Mattias Buelens <mattias@buelens.com> |
 | which | 2.0.2 | ISC | Copyright (c) Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me) |
-| ws | 8.21.0 | MIT | Copyright (c) Einar Otto Stangvik <einaros@gmail.com> (http://2x.io) |
-| xml-naming | 0.1.0 | MIT | Copyright (c) Amit Gupta (https://solothought.com) |
+| ws | 8.23.4 | MIT | Copyright (c) Einar Otto Stangvik <einaros@gmail.com> (http://2x.io) |
 | yaml | 2.9.0 | ISC | Copyright (c) Eemeli Aro <eemeli@gmail.com> |
 
 ## Vendored source

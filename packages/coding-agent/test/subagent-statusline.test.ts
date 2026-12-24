@@ -7,7 +7,12 @@
 
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { formatElapsed, SUBAGENT_STATUS_KEY, subagentStatusLine } from "../extensions/lingcode/subagent/statusline.ts";
+import {
+	formatElapsed,
+	SUBAGENT_STATUS_BULLET,
+	SUBAGENT_STATUS_KEY,
+	subagentStatusLine,
+} from "../extensions/lingcode/subagent/statusline.ts";
 import type { SubTask } from "../extensions/lingcode/subagent/tasks.ts";
 
 const task = (over: Partial<SubTask> & { id: string }): SubTask => ({
@@ -32,7 +37,9 @@ describe("formatElapsed — 人类化口径", () => {
 
 describe("subagentStatusLine — 单行投影", () => {
 	it("一个运行中 → `⏺ <描述> · <elapsed>`", () => {
-		expect(subagentStatusLine([task({ id: "a", startedAt: 70_000 })], 100_000)).toBe("⏺ review the thing · 30s");
+		expect(subagentStatusLine([task({ id: "a", startedAt: 70_000 })], 100_000)).toBe(
+			`${SUBAGENT_STATUS_BULLET} review the thing · 30s`,
+		);
 	});
 
 	it("多个运行中 → newest 为主行,其余折 +N", () => {
@@ -41,7 +48,7 @@ describe("subagentStatusLine — 单行投影", () => {
 			100_000,
 		);
 		// newest = b(startedAt 70_000)。
-		expect(line).toBe("⏺ review the thing · 30s · +1");
+		expect(line).toBe(`${SUBAGENT_STATUS_BULLET} review the thing · 30s · +1`);
 	});
 
 	it("三段组合:主行 + +N + unread 顺序锁定", () => {
@@ -53,7 +60,7 @@ describe("subagentStatusLine — 单行投影", () => {
 			],
 			100_000,
 		);
-		expect(line).toBe("⏺ review the thing · 30s · +1 · unread 1");
+		expect(line).toBe(`${SUBAGENT_STATUS_BULLET} review the thing · 30s · +1 · unread 1`);
 	});
 
 	it("运行中 + 未投终态 → 追加 unread N", () => {
@@ -61,7 +68,7 @@ describe("subagentStatusLine — 单行投影", () => {
 			[task({ id: "a", startedAt: 70_000 }), task({ id: "b", status: "completed", endedAt: 2, durationMs: 1000 })],
 			100_000,
 		);
-		expect(line).toBe("⏺ review the thing · 30s · unread 1");
+		expect(line).toBe(`${SUBAGENT_STATUS_BULLET} review the thing · 30s · unread 1`);
 	});
 
 	it("无运行但有未投终态 → 仅 unread N", () => {
@@ -176,7 +183,7 @@ describe("index.ts 接线 — footer 单行刷新与 tick", () => {
 		fire("turn_end", { type: "turn_end", message: { stopReason: "stop" } });
 		expect(setStatus).toHaveBeenLastCalledWith(
 			SUBAGENT_STATUS_KEY,
-			expect.stringMatching(/^⏺ review the thing · 30s$/),
+			expect.stringMatching(new RegExp(`^${SUBAGENT_STATUS_BULLET} review the thing · 30s$`)),
 		);
 
 		// 终态后在通知投递前保留(unread)。
@@ -218,7 +225,7 @@ describe("index.ts 接线 — footer 单行刷新与 tick", () => {
 		expect(setStatus.mock.calls.length).toBeGreaterThan(callsAfterSettle);
 		const last = setStatus.mock.calls.at(-1)!;
 		// fake timers 下 elapsed 随 tick 推进 ≈ 5s。
-		expect(last[1]).toMatch(/^⏺ tick check · \d+s$/);
+		expect(last[1]).toMatch(new RegExp(`^${SUBAGENT_STATUS_BULLET} tick check · \\d+s$`));
 
 		// 终态且已投/已消费 → 清行,后续 tick 不再新增调用。
 		registry.tasks?.set("subagent-t", {
