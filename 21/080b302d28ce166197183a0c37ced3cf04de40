@@ -1,0 +1,14 @@
+packages/coding-agent/extensions/lingcode/verification-v2/submit-tool.ts
+  h_52c32155d817c7 466-467
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "21080b302d28ce166197183a0c37ced3cf04de40",
+  "prompts": {},
+  "humans": {
+    "h_52c32155d817c7": {
+      "author": "songcf <changfu.scf@antgroup.com>"
+    }
+  }
+}
