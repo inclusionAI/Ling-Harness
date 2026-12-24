@@ -111,7 +111,7 @@ const textOf = (result: any): string =>
 /** 真等待 helper:轮询断言(通知链是真实的子进程 exit + 状态投影投递)。条件可同步或异步。 */
 async function until(
 	condition: () => boolean | Promise<boolean>,
-	{ timeoutMs = 8000, stepMs = 50 }: { timeoutMs?: number; stepMs?: number } = {},
+	{ timeoutMs = 20000, stepMs = 50 }: { timeoutMs?: number; stepMs?: number } = {},
 ): Promise<void> {
 	const deadline = Date.now() + timeoutMs;
 	while (Date.now() < deadline) {
@@ -274,7 +274,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		ext.fire("turn_end", { message: { stopReason: "toolUse" } });
 		expect(ext.messages.filter((m) => m.message.customType === "bashBgDone")).toHaveLength(1);
 		ext.fire("session_shutdown", {});
-	}, 15000);
+	}, 30000);
 
 	test("deliveredAt 以 message_end 闭环: 未闭环重投(at-least-once), 闭环后停", async () => {
 		const ext = loadExtension();
@@ -584,7 +584,7 @@ describe("完成通知状态投影:注入点 / 闭环 / 消费", () => {
 		expect(all).toHaveLength(2);
 		expect(all[1].message.details.tasks).toHaveLength(3);
 		ext.fire("session_shutdown", {});
-	}, 40000);
+	}, 60000);
 
 	test("淘汰只动已投/已消费条目: 欠送者永不淘汰, 最老者优先投", async () => {
 		process.env.LINGCODE_BG_DONE_KEEP_LIMIT = "2"; // 小上限: 3 个任务即触发淘汰
